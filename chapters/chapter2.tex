@@ -1,41 +1,128 @@
-\chapter{Literature Survey}
+\chapter{Mathematical Background}
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. \cite{Reference2} Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. 
-\begin{equation}
-M = \frac{1}{T}\sum_{t=1}^{T} e(t) / \max_{t}[e(t)]
-\end{equation}
-Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
 
-\section{A Section that Contains a Figure}
+\section{Extensive Games \& Normal-Form Reduction}
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim \cite{Reference1}. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. 
-\begin{figure}[ht]
-\includegraphics[width=15cm]{figures/figure1.png}
-\caption{A simple figure in \LaTeX. Reproduced from http://tinyurl.com/nqtrlj5 with the permission of the copyright owner.}
-\label{fig:graph}
-\end{figure}
-Porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. See Figure \ref{fig:graph}. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
+Strategic interactions such as climate negotiations unfold over sequential stages, with players observing past actions before choosing subsequent responses. Accordingly, we define extensive-form games, which model sequential decisions in pure game theory.
+\newline
+\begin{definition}[Finite extensive-form game with perfect information]
+A finite extensive-form game with perfect information is a tuple $\Gamma = (I, H, Z, P, (u_i)_{i \in I})$ consisting of:
+\begin{itemize}
+  \item a finite set of players $I = \{1, \dots, n\}$,
+  \item a finite set of histories $H$ (sequences of actions) containing the empty initial history $\emptyset \in H$, such that if $(a^0, \dots, a^k) \in H$ and $m < k$, then $(a^0, \dots, a^m) \in H$,
+  \item the subset of terminal histories $Z \subset H$ (histories $h \in H$ that are not a proper prefix of any other history in $H$),
+  \item a player turn function $P : H \setminus Z \to I$ assigning an active player to each non-terminal decision history, and
+  \item for each player $i \in I$, a utility function $u_i : Z \to \mathbb{R}$ assigning a payoff to every terminal history.
+  \\
+  \cite{osborne1994course}
+\end{itemize}
+\end{definition}
 
-\section{A Section that Contains a Table}
+In an extensive-form game, a player's pure strategy $\sigma_i$ is a complete contingency plan specifying an action at every decision history $h \in H \setminus Z$ where $P(h) = i$, including branches that may never be reached \cite{osborne1994course}. Mapping each strategy profile $\sigma = (\sigma_1, \dots, \sigma_n)$ to its resulting terminal payoffs $u_i(z(\sigma))$ reduces the tree to its \emph{strategic (normal) form}. Because this reduction collapses sequential play into a simultaneous choice over static contingency plans, it discards temporal order and prevents Nash equilibrium from ruling out non-credible off-path threats.
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, \cite{Reference3} pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, 
 
-\begin{table}[ht]
-\center
-\begin{tabular}{cc|c}
-A & B & A XOR B\\
-\hline
-0 & 0 & 0\\
-0 & 1 & 1\\
-1 & 0 & 1\\
-1 & 1 & 0\\
-\end{tabular}
-\caption{A simple table in \LaTeX.}
-\label{tab:xor}
-\end{table}
+\section{Best Response, Nash Equilibrium \& Off-Path Outcomes}
 
-porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. See Table \ref{tab:xor}. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
+Once we have expressed an extensive-form game over its set of strategies $\Sigma = \Sigma_1 \times \dots \times \Sigma_n$, we need to evaluate which one would lead to a player's optimal outcome, given the strategies of others. One way of looking at this is through the Best Response:
 
-\section{Summary}
+\begin{definition}[Best Response]
+Given a strategy profile $\sigma_{-i}$ for all players other than $i$, player $i$'s \emph{best-response set} is
+\[
+  B_i(\sigma_{-i}) \;=\; \left\{ \sigma_i \in \Sigma_i \;:\; U_i(\sigma_i, \sigma_{-i}) \ge U_i(\sigma_i', \sigma_{-i}) \text{ for all } \sigma_i' \in \Sigma_i \right\} \cite{osborne1994course}.
+\]
+Any strategy $\sigma_i \in B_i(\sigma_{-i})$ is a best response to $\sigma_{-i}$.
+\end{definition}
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
+
+Every player will simultaneously play a best response, however, and in order to create and maintain a multi-agent agreement, stability is required. Strategic stability is therefore evaluated by asking whether any player can gain by unilaterally changing their strategy, which is the basis of the Nash Equilibrium:
+\begin{definition}[Nash equilibrium]
+A strategy profile $\sigma^* = (\sigma_1^*, \dots, \sigma_n^*)$ is a \emph{Nash equilibrium (NE)} if every player plays a best response to the strategies of the others:
+\[
+  \sigma_i^* \in B_i(\sigma_{-i}^*) \qquad \text{for all } i \in I \cite{osborne1994course}.
+\]
+Equivalently, $U_i(\sigma_i^*, \sigma_{-i}^*) \ge U_i(\sigma_i', \sigma_{-i}^*)$ for all $i \in I$ and all $\sigma_i' \in \Sigma_i$.
+\end{definition}
+
+
+However, under a Nash equilibrium $\sigma^*$, only the paths that comply with strategy $\sigma^*$ are visited during play - all other decision histories $h \in H \setminus Z$ are \emph{off-path outcomes} that are never reached \cite{osborne1994course}. And because Nash equilibrium evaluates as if players commit to their strategy at the outset of the game, $U_i(\sigma^*)$ depends solely on $z(\sigma^*)$. In this way, an NE can be sustained by \emph{non-credible threats} - punitive off-path actions that a player threatens to carry out, but would never rationally execute if the off-path history were actually reached \cite{osborne1994course}.
+
+\begin{example}[Non-credible deterrence threat]
+Consider a two-stage deterrence game between a Challenger (Player~1) and a Defender (Player~2). At the initial history $\emptyset$, Player~1 chooses \emph{Comply} ($C$) or \emph{Defect} ($D$). Choosing $C$ ends the game with payoffs $(2, 2)$. Choosing $D$ leads to history $(D)$, where Player~2 observes the defection and chooses \emph{Sanction} ($S$) or \emph{Accommodate} ($A$), yielding terminal payoffs $(-10, -10)$ for $(D, S)$ and $(3, 0)$ for $(D, A)$.
+
+Under the strategy profile $\sigma^* = (C, S)$, the realised path is $z(\sigma^*) = (C)$ with payoffs $(2, 2)$, leaving history $(D)$ off-path. Player~1 cannot gain by deviating to $D$ because, holding $\sigma_2^*$ fixed, playing $D$ yields $-10 < 2$, while Player~2's payoff is unchanged by modifying $\sigma_2^*(D)$ at an unvisited history. Hence $(C, S)$ is a Nash equilibrium, even though threatening $S$ is non-credible: if Player~1 actually played $D$, Player~2 would strictly prefer $A$ ($0 > -10$).
+\end{example}
+
+
+\section{Subgame Perfect Equilibrium, $\varepsilon$-SPE \& Backward Induction}
+
+A solution to this issue of non-credible threats is the idea of a \emph{Subgame-Perfect Equilibrium (SPE)}. A subgame is a smaller game within a larger extensive-form game that starts at a single decision node and contains all subsequent moves and outcomes.
+A strategy profile is therefore in SPE if it represents a Nash Equilibrium in every subgame in the original game, rather than merely from the initial history $\emptyset$.
+\begin{definition}[Subgame and Subgame-Perfect Equilibrium]
+For any non-terminal history $h \in H \setminus Z$ in a perfect-information extensive-form game $\Gamma = (I, H, Z, P, (u_i)_{i \in I})$, the \emph{subgame} $\Gamma(h)$ is the restricted extensive-form game beginning at $h$, with history set $H|_h = \{h' : (h, h') \in H\}$, terminal histories $Z|_h = \{h' : (h, h') \in Z\}$, player function $P|_h(h') = P(h, h')$, and payoffs $u_i|_h(h') = u_i(h, h')$. Let $\sigma|_h$ denote the strategy profile induced by $\sigma$ in $\Gamma(h)$. A strategy profile $\sigma^*$ is a \emph{subgame-perfect equilibrium (SPE)} if $\sigma^*|_h$ is a Nash equilibrium of $\Gamma(h)$ for every $h \in H \setminus Z$ \cite{osborne1994course}.
+\end{definition}
+
+Because functions used in MARL rarely converge to exact zero-regret best responses, we relax exact SPE to its approximate counterpart:
+\begin{definition}[$\varepsilon$-Subgame-Perfect Equilibrium ($\varepsilon$-SPE)]
+For a tolerance $\varepsilon \ge 0$, a strategy profile $\sigma^*$ is an \emph{$\varepsilon$-subgame-perfect equilibrium ($\varepsilon$-SPE)} if, for every non-terminal history $h \in H \setminus Z$ and every player $i \in I$,
+\[
+  U_i|_h(\sigma^*_i|_h, \sigma^*_{-i}|_h) \;\ge\; U_i|_h(\sigma'_i, \sigma^*_{-i}|_h) - \varepsilon \qquad \text{for all } \sigma'_i \in \Sigma_i|_h \cite{fudenberg1983subgame}.
+\]
+\end{definition}
+
+In finite extensive-form games with perfect information, SPEs can be computed via \emph{backward induction} - solving optimal actions recursively from the final decision nodes immediately preceding terminal histories back to the root $\emptyset$. By Kuhn's theorem, every finite extensive-form game with perfect information possesses at least one pure-strategy SPE \cite{osborne1994course}. Applying backward induction to the two-stage deterrence game from Example~1 eliminates the non-credible Nash equilibrium $(C, S)$: in the subgame at $(D)$, Player~2 strictly prefers $A$ ($0 > -10$), so Player~1 anticipates $(D, A)$ and chooses $D$ ($3 > 2$), yielding the unique SPE $(D, A)$.
+
+
+\section{Markov Games, Value Functions \& Subgame Exploitability}
+
+While extensive-form game trees cleanly formalise sequential branching and subgame perfection on small, finite games, enumerating every action history $h \in H$ becomes computationally intractable over long horizons and cannot represent simultaneous actions or stochastic transitions, both of which climate-economic models such as RICE-N \cite{zhang2022rice} involve. Modern MARL algorithms instead model sequential multi-agent interactions as \emph{Markov (or stochastic) games}, which invoke the Markov property in which future states and transitions depend solely on the current state $s_t \in \mathcal{S}$ and joint action $a_t \in \mathcal{A}$, independent of the prior trajectory \cite{albrecht2024multi}. Crucially, any finite extensive-form game with perfect information embeds directly into a deterministic Markov game by identifying each non-terminal history $h \in H \setminus Z$ with a distinct Markov state $s \in \mathcal{S}$, allowing subgame perfection to be evaluated directly at the state level.
+
+\begin{definition}[Markov (stochastic) game]
+A discounted multi-agent \emph{Markov game} is defined by the tuple $\mathcal{M} = (I, \mathcal{S}, \mathcal{A}, T, R, \gamma)$, where:
+\begin{itemize}
+  \item $I = \{1, \dots, n\}$ is the finite set of $n$ agents,
+  \item $\mathcal{S}$ is the state space, with initial state distribution $\mu_0 \in \Delta(\mathcal{S})$,
+  \item $\mathcal{A} = \mathcal{A}_1 \times \dots \times \mathcal{A}_n$ is the joint action space, where $\mathcal{A}_i$ is the action set of agent $i$,
+  \item $T : \mathcal{S} \times \mathcal{A} \times \mathcal{S} \to [0, 1]$ is the transition probability function, where $T(s, a, s') = \Pr(s_{t+1} = s' \mid s_t = s, a_t = a)$,
+  \item $R = (R_1, \dots, R_n)$, where $R_i : \mathcal{S} \times \mathcal{A} \times \mathcal{S} \to \mathbb{R}$ is the bounded reward function for agent $i$,
+  \item $\gamma \in [0, 1]$ is the discount factor, with $\gamma = 1$ permitted for finite-horizon episodic games so that terminal payoffs are preserved without temporal distortion \cite{albrecht2024multi}.
+\end{itemize}
+\end{definition}
+
+In a Markov game, each agent $i \in I$ selects actions according to a stationary Markov policy $\pi_i : \mathcal{S} \to \Delta(\mathcal{A}_i)$, forming a joint policy $\pi = (\pi_1, \dots, \pi_n)$. To evaluate a joint policy both from the start of an episode and from arbitrary off-path states, we define each agent's state-value and action-value functions \cite{albrecht2024multi}:
+
+\begin{definition}[State-value and action-value functions]
+Under a joint policy $\pi = (\pi_1, \dots, \pi_n)$, the \emph{state-value function} $V_i^\pi : \mathcal{S} \to \mathbb{R}$ of agent $i$ is the expected discounted cumulative return starting from state $s \in \mathcal{S}$:
+\[
+  V_i^\pi(s) \;=\; \mathbb{E}_{\pi, T}\!\left[ \sum_{t=0}^{\infty} \gamma^t R_i(s_t, a_t, s_{t+1}) \,\middle|\, s_0 = s \right].
+\]
+Similarly, the \emph{action-value function} $Q_i^\pi : \mathcal{S} \times \mathcal{A} \to \mathbb{R}$ gives the expected return after taking joint action $a \in \mathcal{A}$ in state $s$ and following $\pi$:
+\[
+  Q_i^\pi(s, a) \;=\; \mathbb{E}_{s' \sim T(\cdot \mid s, a)}\!\left[ R_i(s, a, s') + \gamma V_i^\pi(s') \right] \cite{albrecht2024multi}.
+\]
+\end{definition}
+
+Like extensive-form games, strategic stability in a Markov game is measured via unilateral best responses. Let $\pi_{-i}$ denote the joint policy of all agents except $i$, and let $V_i^*(s; \pi_{-i}) = \sup_{\pi_i'} V_i^{\pi_i', \pi_{-i}}(s)$ denote agent $i$'s optimal best-response value from state $s$. Standard MARL evaluation aggregates unilateral regret solely at the initial state distribution $\mu_0$ via \emph{NashConv} \cite{lanctot2017unified}:
+\[
+  \mathrm{NashConv}(\pi) \;=\; \sum_{i \in I} \mathbb{E}_{s_0 \sim \mu_0}\!\left[ V_i^*(s_0; \pi_{-i}) - V_i^\pi(s_0) \right].
+\]
+While $\mathrm{NashConv}(\pi) = 0$ confirms that $\pi$ is a Nash equilibrium from $s_0$, it suffers from the exact same off-path blindness identified in Section~2.2 - if a deterrent policy $\pi_{-i}$ threatens an irrational sanction in an unvisited state $s_{\mathrm{off}}$, agent $i$ will not deviate at $s_0$, leaving $\mathrm{NashConv}(\pi) = 0$ despite the threat being non-credible.
+
+
+To detect non-credible off-path behaviour in Markov games, we generalise the root-level regret term in $\mathrm{NashConv}$ \cite{lanctot2017unified} from the initial state distribution $\mu_0$ to arbitrary states $s \in \mathcal{S}$:
+
+\begin{definition}[State-level subgame exploitability and Markov $\varepsilon$-SPE]
+For any state $s \in \mathcal{S}$ and agent $i \in I$, the \emph{subgame exploitability} of joint policy $\pi$ at state $s$ is
+\[
+  \mathrm{Expl}_i(s, \pi) \;=\; V_i^*(s; \pi_{-i}) - V_i^\pi(s).
+\]
+A stationary Markov joint policy $\pi$ is a \emph{Markov $\varepsilon$-subgame-perfect equilibrium ($\varepsilon$-SPE)} if
+\[
+  \max_{s \in \mathcal{S}} \max_{i \in I} \mathrm{Expl}_i(s, \pi) \;\le\; \varepsilon.
+\]
+\end{definition}
+
+When $\varepsilon = 0$, no agent can gain from a unilateral deviation in any state, which corresponds to an exact \emph{Markov perfect equilibrium (MPE)}\cite{maskin2001markov}. Note that because stationary Markov policies condition solely on the current state $s_t$ rather than the full action history $h_t$, retaliatory punishments can only be learned if past defections are explicitly encoded within $s_t$ \cite{maskin2001markov}. Unlike $\mathrm{NashConv}$, which sums regret across players, $\varepsilon$-SPE takes the maximum over players and states so that no single agent has a profitable deviation exceeding $\varepsilon$. Because maximising over all s ∈ S is intractable in larger environments, we restrict evaluation to the set $\mathcal{S}_{\mathrm{dev}}(\pi)$ of states reached by a single unilateral deviation from the realised trajectory:
+\[
+  \mathcal{L}_{\mathrm{SPE}}(\pi) \;=\; \max_{s \in \mathcal{S}_{\mathrm{dev}}(\pi)} \max_{i \in I} \mathrm{Expl}_i(s, \pi).
+\]
+Evaluating $\mathcal{L}_{\mathrm{SPE}}(\pi)$ across one-step off-path deviation states provides the mathematical foundation for distinguishing credible deterrent sanctions from non-credible bluffs, enabling the principled evaluation and training of subgame-perfect MARL policies.
