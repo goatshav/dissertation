@@ -65,16 +65,16 @@ Because functions used in MARL rarely converge to exact zero-regret best respons
 \begin{definition}[$\varepsilon$-Subgame-Perfect Equilibrium ($\varepsilon$-SPE)]
 For a tolerance $\varepsilon \ge 0$, a strategy profile $\sigma^*$ is an \emph{$\varepsilon$-subgame-perfect equilibrium ($\varepsilon$-SPE)} if, for every non-terminal history $h \in H \setminus Z$ and every player $i \in I$,
 \[
-  U_i|_h(\sigma^*_i|_h, \sigma^*_{-i}|_h) \;\ge\; U_i|_h(\sigma'_i, \sigma^*_{-i}|_h) - \varepsilon \qquad \text{for all } \sigma'_i \in \Sigma_i|_h \cite{fudenberg1983subgame}.
+  U_i|_h(\sigma^*_i|_h, \sigma^*_{-i}|_h) \;\ge\; U_i|_h(\sigma'_i, \sigma^*_{-i}|_h) - \varepsilon \qquad \text{for all } \sigma'_i \in \Sigma_i|_h \cite{osborne1994course}.
 \]
 \end{definition}
 
 In finite extensive-form games with perfect information, SPEs can be computed via \emph{backward induction} - solving optimal actions recursively from the final decision nodes immediately preceding terminal histories back to the root $\emptyset$. By Kuhn's theorem, every finite extensive-form game with perfect information possesses at least one pure-strategy SPE \cite{osborne1994course}. Applying backward induction to the two-stage deterrence game from Example~1 eliminates the non-credible Nash equilibrium $(C, S)$: in the subgame at $(D)$, Player~2 strictly prefers $A$ ($0 > -10$), so Player~1 anticipates $(D, A)$ and chooses $D$ ($3 > 2$), yielding the unique SPE $(D, A)$.
 
 
-\section{Markov Games, Value Functions \& Subgame Exploitability}
+\section{Markov Games and Value Functions}
 
-While extensive-form game trees cleanly formalise sequential branching and subgame perfection on small, finite games, enumerating every action history $h \in H$ becomes computationally intractable over long horizons and cannot represent simultaneous actions or stochastic transitions, both of which climate-economic models such as RICE-N \cite{zhang2022rice} involve. Modern MARL algorithms instead model sequential multi-agent interactions as \emph{Markov (or stochastic) games}, which invoke the Markov property in which future states and transitions depend solely on the current state $s_t \in \mathcal{S}$ and joint action $a_t \in \mathcal{A}$, independent of the prior trajectory \cite{albrecht2024multi}. Crucially, any finite extensive-form game with perfect information embeds directly into a deterministic Markov game by identifying each non-terminal history $h \in H \setminus Z$ with a distinct Markov state $s \in \mathcal{S}$, allowing subgame perfection to be evaluated directly at the state level.
+While extensive-form game trees cleanly formalise sequential branching and subgame perfection on small, finite games, enumerating every action history $h \in H$ becomes computationally intractable over long horizons and cannot represent simultaneous actions or stochastic transitions, both of which climate-economic models such as RICE-N \cite{zhang2025ricen} involve. Modern MARL algorithms instead model sequential multi-agent interactions as \emph{Markov (or stochastic) games}, which invoke the Markov property in which future states and transitions depend solely on the current state $s_t \in \mathcal{S}$ and joint action $a_t \in \mathcal{A}$, independent of the prior trajectory \cite{albrecht2024multi}. Crucially, any finite extensive-form game with perfect information embeds directly into a deterministic Markov game by identifying each non-terminal history $h \in H \setminus Z$ with a distinct Markov state $s \in \mathcal{S}$, allowing subgame perfection to be evaluated directly at the state level.
 
 \begin{definition}[Markov (stochastic) game]
 A discounted multi-agent \emph{Markov game} is defined by the tuple $\mathcal{M} = (I, \mathcal{S}, \mathcal{A}, T, R, \gamma)$, where:
@@ -107,22 +107,10 @@ Like extensive-form games, strategic stability in a Markov game is measured via 
 \]
 While $\mathrm{NashConv}(\pi) = 0$ confirms that $\pi$ is a Nash equilibrium from $s_0$, it suffers from the exact same off-path blindness identified in Section~2.2 - if a deterrent policy $\pi_{-i}$ threatens an irrational sanction in an unvisited state $s_{\mathrm{off}}$, agent $i$ will not deviate at $s_0$, leaving $\mathrm{NashConv}(\pi) = 0$ despite the threat being non-credible.
 
-
-To detect non-credible off-path behaviour in Markov games, we generalise the root-level regret term in $\mathrm{NashConv}$ \cite{lanctot2017unified} from the initial state distribution $\mu_0$ to arbitrary states $s \in \mathcal{S}$:
-
-\begin{definition}[State-level subgame exploitability and Markov $\varepsilon$-SPE]
-For any state $s \in \mathcal{S}$ and agent $i \in I$, the \emph{subgame exploitability} of joint policy $\pi$ at state $s$ is
+To eliminate non-credible off-path threats in Markov games, unilateral deviations must be bounded across every state rather than solely at $\mu_0$. Formally, a stationary Markov joint policy $\pi$ is a \emph{Markov $\varepsilon$-subgame-perfect equilibrium ($\varepsilon$-SPE)} if
 \[
-  \mathrm{Expl}_i(s, \pi) \;=\; V_i^*(s; \pi_{-i}) - V_i^\pi(s).
+    \max_{s \in \mathcal{S}} \max_{i \in I} \bigl[ V_i^*(s; \pi_{-i}) - V_i^\pi(s) \bigr] \le \varepsilon,
 \]
-A stationary Markov joint policy $\pi$ is a \emph{Markov $\varepsilon$-subgame-perfect equilibrium ($\varepsilon$-SPE)} if
-\[
-  \max_{s \in \mathcal{S}} \max_{i \in I} \mathrm{Expl}_i(s, \pi) \;\le\; \varepsilon.
-\]
-\end{definition}
+reducing to an exact \emph{Markov perfect equilibrium (MPE)} when $\varepsilon = 0$ \cite{maskin2001markov}. Note that because stationary Markov policies are based solely on the current state $s_t$ rather than the full action history $h_t$, retaliatory punishments can only be learned if past defections are explicitly encoded within $s_t$ \cite{maskin2001markov}.
 
-When $\varepsilon = 0$, no agent can gain from a unilateral deviation in any state, which corresponds to an exact \emph{Markov perfect equilibrium (MPE)}\cite{maskin2001markov}. Note that because stationary Markov policies condition solely on the current state $s_t$ rather than the full action history $h_t$, retaliatory punishments can only be learned if past defections are explicitly encoded within $s_t$ \cite{maskin2001markov}. Unlike $\mathrm{NashConv}$, which sums regret across players, $\varepsilon$-SPE takes the maximum over players and states so that no single agent has a profitable deviation exceeding $\varepsilon$. Because maximising over all s ∈ S is intractable in larger environments, we restrict evaluation to the set $\mathcal{S}_{\mathrm{dev}}(\pi)$ of states reached by a single unilateral deviation from the realised trajectory:
-\[
-  \mathcal{L}_{\mathrm{SPE}}(\pi) \;=\; \max_{s \in \mathcal{S}_{\mathrm{dev}}(\pi)} \max_{i \in I} \mathrm{Expl}_i(s, \pi).
-\]
-Evaluating $\mathcal{L}_{\mathrm{SPE}}(\pi)$ across one-step off-path deviation states provides the mathematical foundation for distinguishing credible deterrent sanctions from non-credible bluffs, enabling the principled evaluation and training of subgame-perfect MARL policies.
+Together, these equilibrium concepts expose a fundamental evaluation gap in sequential multi-agent systems. While root-level metrics such as $\mathrm{NashConv}(\pi)$ are computationally tractable, they evaluate best-response deviations solely from the initial state distribution $\mu_0$ and therefore remain blind to non-credible threats in unvisited subgames. Conversely, verifying exact MPE or Markov $\varepsilon$-SPE requires bounding unilateral deviation incentives across every state $s \in \mathcal{S}$, which becomes intractable in continuous or high-dimensional state spaces. We go into further depth in Chapter 3, which examines how this tension manifests across existing climate-economics models and multi-agent reinforcement learning benchmarks, before Chapter 4 introduces a tractable, one-step off-path subgame exploitability metric to bridge the divide.

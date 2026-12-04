@@ -1,15 +1,51 @@
 \chapter{Analysis}
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
+\section{Aim and approach}
 
-\section{Project Requirements}
+The review identified a gap - existing MARL methods are judged on play from the initial state, so it is unknown whether the sanctions they learn are credible. This project therefore tests whether standard MARL algorithms find subgame-perfect equilibria or only Nash equilibria sustained by non-credible threats (Q1), how an SPE can be found (Q2), and whether the SPE loss detects non-credible threats that NashConv misses (Q3). Since no existing method is built to solve for SPE in general-sum games, the plan is to measure first and then modify a learner to close the gap, before applying it to a climate setting.
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
 
-\section{Another Section}
+\section{Measuring subgame exploitability}
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. 
+$\mathrm{NashConv}$ scores a policy only on the states play visits, so it cannot see whether a threat would be carried out off the path. The measure used here therefore evaluates the policy at every state.
 
-\section{Ethical, Professional and Legal Issues}
+\begin{definition}[State-level subgame exploitability and Markov $\varepsilon$-SPE]
+For any state $s \in \mathcal{S}$ and agent $i \in I$, the \emph{subgame exploitability} of joint policy $\pi$ at state $s$ is
+\[
+  \mathrm{Expl}_i(s, \pi) := V_i^*(s; \pi_{-i}) - V_i^\pi(s).
+\]
+A stationary Markov joint policy $\pi$ is a \emph{Markov $\varepsilon$-subgame-perfect equilibrium ($\varepsilon$-SPE)} if
+\[
+  \max_{s \in \mathcal{S}} \max_{i \in I} \mathrm{Expl}_i(s, \pi) \le \varepsilon.
+\]
+\end{definition}
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
+When $\varepsilon = 0$, no agent can gain from a unilateral deviation in any state, which corresponds to an exact \emph{Markov perfect equilibrium (MPE)} \cite{maskin2001markov}. Note that because stationary Markov policies condition solely on the current state $s_t$ rather than the full action history $h_t$, retaliatory punishments can only be learned if past defections are explicitly encoded within $s_t$ \cite{maskin2001markov}. Unlike $\mathrm{NashConv}$ \cite{lanctot2017unified}, which sums regret across players, $\varepsilon$-SPE takes the maximum over players and states so that no single agent has a profitable deviation exceeding $\varepsilon$. Because maximising over all $s \in \mathcal{S}$ is intractable in larger environments, we restrict evaluation to the set $\mathcal{S}_{\mathrm{dev}}(\pi)$ of states reached by a single unilateral deviation from the realised trajectory:
+\[
+  \mathcal{L}_{\mathrm{SPE}}(\pi) := \max_{s \in \mathcal{S}_{\mathrm{dev}}(\pi)} \max_{i \in I} \mathrm{Expl}_i(s, \pi).
+\]
+Evaluating $\mathcal{L}_{\mathrm{SPE}}(\pi)$ across one-step off-path deviation states provides the mathematical foundation for distinguishing credible deterrent sanctions from non-credible bluffs, enabling the principled evaluation and training of subgame-perfect MARL policies. Each learned policy is scored with both $\mathrm{NashConv}$ and $\mathcal{L}_{\mathrm{SPE}}$. A policy that is a Nash equilibrium but not an SPE has $\mathrm{NashConv} = 0$ and a positive SPE loss. The outcome reached is also recorded, so a learner that reaches the right outcome for the wrong reason is still identified.
+
+
+\section{Algorithms and experiments}
+
+Independent PPO is trained in self-play, using OpenSpiel and Stable-Baselines3. It is chosen because it is the independent learner detailed in the review \cite{dewitt2020independent}, and the same algorithm could be used on a larger climate model. A rough idea of the experiments are as follows:
+\begin{enumerate}
+  \item \textbf{Standard training} from the initial state, which tests Q1 directly. The hypothesis is that on-policy learners often settle on Nash equilibria held up by non-credible threats, which $\mathrm{NashConv}$ cannot tell apart from an SPE.
+  \item \textbf{Off-path resets}, where episodes also start at off-path states, following subgame curriculum learning \cite{chen2024accelerate}. Resets are restricted to states one deviation off the path, as theory suggests \cite{fudenberg2006superstition, li2026rational}. This tests Q2, and the hypothesis is that the SPE loss falls to zero.
+  \item \textbf{Extension} to a repeated game and then a climate environment, if time allows.
+\end{enumerate}
+
+Each setting is run over several seeds, and results report the mean and spread of $\mathrm{NashConv}$, SPE loss and the outcome reached.
+
+
+\section{Timeline}
+
+\begin{tabular}{ll}
+Weeks 1--2 & Exact equilibrium solvers and checks \\
+Weeks 3--4 & OpenSpiel environment, independent PPO pipeline \\
+Weeks 5--6 & Experiment 1 and analysis of SPE loss \\
+Weeks 7--8 & Experiment 2 (off-path resets) \\
+Weeks 9--10 & Repeated game and climate extension \\
+Weeks 11--12 & Writing up
+\end{tabular}
